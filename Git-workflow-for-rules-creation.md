@@ -29,8 +29,8 @@ When you have a (Issue template) ticket assigned for you to create a new rule, y
       
     
 2.  **Checkout to a main** branch, and from this branch **create a new** one for a new rule.  
-    The new branch should have the following name format: :warning: **<ticket_number>/<rule_name>.**  
-    For instance, let's take a ticket **ticket**, a new branch should be created like this:
+    The new branch should have the following name format: **feature/<rule_name>.**  
+    For instance, a new branch should be created like this:
     ```bash
     git switch main
     git switch -c "feature/ecc-k8s-policy_name"
