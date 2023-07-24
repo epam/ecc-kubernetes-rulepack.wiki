@@ -33,7 +33,7 @@ When you have a (Issue template) ticket assigned for you to create a new rule, y
     For instance, let's take a ticket **ticket**, a new branch should be created like this:
     ```bash
     git switch main
-    git switch -c "3232/ecc-k8s-policy_name"
+    git switch -c "feature/ecc-k8s-policy_name"
     ```
       
     
@@ -124,7 +124,7 @@ The layout represents a base folder and file structure for repositories with sta
 
 *   **_iam_** - contains terraform scripts to create a custom role with minimal permissions to run all Cloud Custodian rules in the repository.
 *   **_policies_** - contains rules in _.yml_ format. Check our naming convention - [Rules name convention](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Rules-name-convention-k8s).
-*   **_terraform_** - contains terraform scripts for each rule in the repository. Check how to write terraform scripts - [Terraform - Guide](https://github.com/epam/ecc-k8s-rulepack/wiki/Terraform-Guide-K8s).
+*   **_terraform_** - contains terraform scripts for each rule in the repository. Check how to write terraform scripts - [Terraform - Guide](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Terraform-Guide-K8s).
 *   **_terraform/<rulename>/iam_** - contains JSON file with permissions for creating a custom role with minimal permissions that is able to run a specific Cloud Custodian rule in the repository.
 *   **_CHANGELOG.md_** and **_version_** - contains information about recent updates in the repository. It is updated once a week at the end of the sprint.
 
