@@ -91,15 +91,14 @@ Commits with messages, that have no type, will be added to the group Other Chang
 To exclude a commit from the changelog file use type [skip].
 
 
-
-    > :information_source: **Note**: 
-    > To avoid merge conflicts, it's highly recommended before **pushing changes to a remote branch**, switch to a main branch, pull changes, switch back to your working branch and merge main into your branch.
-    > ```bash
-    > git switch main
-    > git pull
-    > git switch feature/<rule_name>
-    > git merge main
-    > ```
+> :information_source: **Note**: 
+> To avoid merge conflicts, it's highly recommended before **pushing changes to a remote branch**, switch to a main branch, pull changes, switch back to your working branch and merge main into your branch.
+> ```bash
+> git switch main
+> git pull
+> git switch feature/<rule_name>
+> git merge main
+> ```
     
       
     
