@@ -19,9 +19,9 @@
 
 ## Git workflow for rules creation
 
-When you have a (Issue template) ticket assigned for you to create a new rule, you should follow the next steps:
+When you have a (Issue) ticket assigned for you to create a new rule, you should follow the next steps:
 
-1.  **Clone the repository** of the cloud stream and navigate to its folder.
+1.  **Fork and clone the repository** of the cloud stream and navigate to its folder.
     ```bash
     git clone https://github.com/epam/ecc-kubernetes-rulepack.git
     cd ecc-kubernetes-rulepack
@@ -33,20 +33,22 @@ When you have a (Issue template) ticket assigned for you to create a new rule, y
     For instance, a new branch should be created like this:
     ```bash
     git switch main
-    git switch -c "feature/ecc-k8s-policy_name"
+    git switch -c "feature/ecc-k8s-010-policy_name"
     ```
       
     
 3.  Now you can start working on a rule.  
     a.  Create a file **<policy_name>.yml** for future rule in **policies/** folder. How to name a file you can find here - [Rule file name convention](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Rules-name-convention-k8s)  
     b.  Create in **terraform/<policy_name>/**  **green**, **red** and **iam** folders.  
+    c.  Create _**<policy_number>**_**-policy.json** file in **terraform/<policy_name>/iam/** with minimum required permissions for a user to run Custodian policy.  
 
     ```bash
     policy_name=<policy_name>
     policy_number=<policy_index_number>
     
     touch policies/$policy_name.yml
-    mkdir -p terraform/$policy_name/{green,iam,red}
+    mkdir -p terraform/$policy_name/{green,red,iam}
+    touch terraform/$policy_name/iam/$policy_number-policy.json
     ```
 
     <details>
@@ -54,8 +56,9 @@ When you have a (Issue template) ticket assigned for you to create a new rule, y
     <br/>
 
     ```bash
-    touch policies/ecc-k8s-policy_name.yml
-    mkdir -p terraform/ecc-k8s-policy_name/{green,iam,red}
+    touch policies/ecc-k8s-001-apiserver_anonymous_auth_argument_is_set_to_false.yml
+    mkdir -p terraform/ecc-k8s-001-apiserver_anonymous_auth_argument_is_set_to_false/{green,red,iam}
+    touch terraform/ecc-k8s-001-apiserver_anonymous_auth_argument_is_set_to_false/iam/001-policy.json
     ```
     </details>
           
@@ -64,14 +67,18 @@ When you have a (Issue template) ticket assigned for you to create a new rule, y
 
 Commit message structure is  **type: message**
 
-For example, new: added policy ecc-k8s-021-policy_name
-
+For example, new: added policy ecc-k8s-010-policy_name
+```bash
+git add .
+git commit -m "new: added policy ecc-k8s-010-policy_name"
+git push -u origin feature/ecc-k8s-010-policy_name
+```
   
 Standard types:
 
 | Type | Group name | Comment example | Description |
 | --- | --- | --- | --- |
-| new | New Policies | added policy ecc-gcp-021-policy_name |
+| new | New Policies | added policy ecc-k8s-010-policy_name | for new policies with terraform files and tests |
 |upd |Updates|updated policies 017, 124 <br> updated a number of policies (see the list in the commit message) | upd due to new policy vision (for example, expanding rule filter conditions) |
 | p-fix | Policy Fixes | fixed policies 043, 342 <br>fixed a number of policies (see the list in the commit message) |fix of the incorrect implementation|
 |tf-fix|Terraform Fixes|fixed terraform for policies 043, 342 <br> fixed a number of terraform files for policies (see the list in the commit message)||
@@ -101,7 +108,7 @@ To exclude a commit from the changelog file use type [skip].
 > ```
     
       
-    
+
 6.  Open Git repository in a Web-browser and **create a pull request into main** branch.
     *   For title enter your branch name: **feature/<rule_name>**.
     *   Select an **Assignee**. It must be someone from your cloud stream or if it isn't possible, assign a pull request (PR) to someone with a sufficient level of competence in your cloud.
@@ -122,7 +129,7 @@ To exclude a commit from the changelog file use type [skip].
 
 The layout represents a base folder and file structure for repositories with static rules. This structure may vary slightly from cloud to cloud, but in most cases, you need to adhere to it.
 
-*   **_iam_** - contains terraform scripts to create a custom role with minimal permissions to run all Cloud Custodian rules in the repository.
+*   **_iam_** - contains a YAML file with minimal permissions to create a custom ClusterRole in K8s cluster that is able to run all Cloud Custodian rules in the repository.
 *   **_policies_** - contains rules in _.yml_ format. Check our naming convention - [Rules name convention](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Rules-name-convention-k8s).
 *   **_terraform_** - contains terraform scripts for each rule in the repository. Check how to write terraform scripts - [Terraform - Guide](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Terraform-Guide-K8s).
 *   **_terraform/<rulename>/iam_** - contains JSON file with permissions for creating a custom role with minimal permissions that is able to run a specific Cloud Custodian rule in the repository.

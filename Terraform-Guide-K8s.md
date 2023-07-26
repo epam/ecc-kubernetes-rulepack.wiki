@@ -4,7 +4,7 @@
 ## Table of Contents
 1. [Pre-requisites](#Pre-requisites)  
     1.1. [Create folders](#Create-folders)  
-    1.2 [Green/Red folder structure](#Green/Red-folder-structure)
+    1.2 [Green/Red folder structure](#Green/Red-folder-structure)  
     1.3. [IAM folder contents](#IAM-folder-contents)  
 2. [Rules for Terraform code creation](#Rules-for-Terraform-code-creation)  
   2.1. [Split terraform resources by service into separate files](#Split-terraform-resources-by-service-into-separate-files)  
