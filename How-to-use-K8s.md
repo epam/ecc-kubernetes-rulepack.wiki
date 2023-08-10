@@ -6,7 +6,7 @@ This page describes how to install and use **Cloud Custodian** for **K8s**.  
 ## Table of Contents
 1. [Pre-requisites](#pre-requisites)  
     1.1. [Install Python 3](#install-python-3)  
-    1.2. [Install Minikube (local development)](#install-minikube-(local-development))  
+    1.2. [Install Minikube (local development)](#install-minikube-local-development)  
 2. [Install Cloud Custodian](#install-cloud-custodian)  
 3. [Scan a project](#scan-a-project)  
   3.1. [Explore Cloud Custodian](#explore-cloud-custodian)  
