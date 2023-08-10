@@ -2,9 +2,9 @@
 
 ---
 ## Table of Contents
-1. [Create Terraform script](#Create-Terraform-script)  
-2. [Create static rule](#Create-static-rule)   
-3. [Create a file with minimal permissions](#Create-a-file-with-minimal-permissions)  
+1. [Create Terraform script](#create-terraform-script)  
+2. [Create static rule](#create-static-rule)   
+3. [Create a file with minimal permissions](#create-a-file-with-minimal-permissions)  
 ---
 
 ## Create Terraform script
@@ -58,6 +58,6 @@ When red infrastructure is deployed, you must write and check **remediation** to
 
 ## Create a file with minimal permissions
 
-Create a file with minimal permissions for running the rule, more info in [Terraform - K8s Guide - IAM folder contents](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Terraform-Guide-K8s#IAM-folder-contents).
+Create a file with minimal permissions for running the rule, more info in [Terraform - K8s Guide - IAM folder contents](https://github.com/epam/ecc-kubernetes-rulepack/wiki/Terraform-Guide-K8s#iam-folder-contents).
 
 Update file _**/iam/custodian-permissions.yaml**_ that stores permissions necessary for all rules, make sure there are no duplicates.

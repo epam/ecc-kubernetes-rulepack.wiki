@@ -2,9 +2,9 @@
 ---
 
 ## Table of Contents
-1. [Rule file name](#Rule-file-name)  
-2. [Custodian policy name](#Custodian-policy-name)  
-3. [Folders names](#Folders-names)
+1. [Rule file name](#rule-file-name)  
+2. [Custodian policy name](#custodian-policy-name)  
+3. [Folders names](#folders-names)
 
 ---
 

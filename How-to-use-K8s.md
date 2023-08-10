@@ -4,14 +4,14 @@ This page describes how to install and use **Cloud Custodian** for **K8s**.  
 ---
 
 ## Table of Contents
-1. [Pre-requisites](#Pre-requisites)  
-    1.1. [Install Python 3](#Install-Python-3)  
-    1.2. [Install Minikube (local development)](#Install-Minikube-(local-development))  
-2. [Install Cloud Custodian](#Install-Cloud-Custodian)  
-3. [Scan a project](#Scan-a-project)  
-  3.1. [Explore Cloud Custodian](#Explore-Cloud-Custodian)  
-  3.2. [Run a policy](#Run-a-policy)  
-4. [Useful links](#Useful-links)
+1. [Pre-requisites](#pre-requisites)  
+    1.1. [Install Python 3](#install-python-3)  
+    1.2. [Install Minikube (local development)](#install-minikube-(local-development))  
+2. [Install Cloud Custodian](#install-cloud-custodian)  
+3. [Scan a project](#scan-a-project)  
+  3.1. [Explore Cloud Custodian](#explore-cloud-custodian)  
+  3.2. [Run a policy](#run-a-policy)  
+4. [Useful links](#useful-links)
 
 ---
 
@@ -162,7 +162,8 @@ You should also find a new policy directory with log and other files. The name o
 
 **Check the resources below to find more information about Cloud Custodian, K8s, and the rules:**
 
-*   Official Cloud Custodian documentation: https://cloudcustodian.io/;
-*   You can use the git repository for Cloud Custodian installation: https://github.com/cloud-custodian/cloud-custodian.git ;
-*   Policies for analyzing K8s using Custodian: https://github.com/epam/ecc-kubernetes-rulepack.git ;
-*   Minikube installation: https://minikube.sigs.k8s.io/docs/start/.
+*   Official Cloud Custodian documentation: https://cloudcustodian.io/; 
+*   You can use the git repository for Cloud Custodian installation: https://github.com/cloud-custodian/cloud-custodian.git; 
+*   Policies for analyzing K8s using Custodian: https://github.com/epam/ecc-kubernetes-rulepack.git; 
+*   Minikube installation: https://minikube.sigs.k8s.io/docs/start/; 
+*   What is Cloud Custodian?: https://www.youtube.com/watch?v=bGtQiGQOkHs.
