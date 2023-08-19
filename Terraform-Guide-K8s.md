@@ -4,7 +4,7 @@
 ## Table of Contents
 1. [Pre-requisites](#pre-requisites)  
     1.1. [Create folders](#create-folders)  
-    1.2 [Green/Red folder structure](#greenred-folder-structure)  
+    1.2. [Green/Red folder structure](#greenred-folder-structure)  
     1.3. [IAM folder contents](#iam-folder-contents)  
 2. [Rules for Terraform code creation](#rules-for-terraform-code-creation)  
   2.1. [Split terraform resources by service into separate files](#split-terraform-resources-by-service-into-separate-files)  
@@ -41,13 +41,21 @@ This should look something like this:
 
 ![image](images/k8s_example.png)  
 
-
 > :information_source: **Note**: 
 > In some cases, <span style="color: red;">red</span> or <span style="color: green;">green</span> infrastructure building is not possible. 
 
 ###  Green/Red folder structure
+> ⚠️ **Note - GitHub actions for testing Kubernetes rules**  
+> Infrastructure as a code defined in the red and green folders is used to deploy resources when running GitHub actions to test each rule.  
+> The infrastructure can be created using only **Kind** or **Terraform**.  
+> GitHub action script first checks if there is a file called `config.yaml` if it's present script deploys a Kubernetes cluster with pre-configured resources as set in the `config.yaml` file.  
+If the file is absent it initializes a working directory containing Terraform configuration files. And applies changes to the already deployed cluster.   
+> If you are using `"null_resource"` to apply changes to core pods (etcd, apiserver, etc) you must add `sleep` for at least 100 seconds after deploying and destroying resources. But in most cases use `config.yaml` to create a cluster with the required configuration.  
+> A few complex examples of using `config.yaml`:  
+> * [terraform/on-prem/ecc-k8s-034-controller_manager_service_account_private_key_file_argument_is_set/red/config.yaml](https://github.com/epam/ecc-kubernetes-rulepack/blob/main/terraform/on-prem/ecc-k8s-034-controller_manager_service_account_private_key_file_argument_is_set/red/config.yaml)  
+> * [terraform/on-prem/ecc-k8s-045-etcd_cluster_peer_auto_tls_argument_is_not_set_to_true/red2/config.yaml](https://github.com/epam/ecc-kubernetes-rulepack/blob/main/terraform/on-prem/ecc-k8s-045-etcd_cluster_peer_auto_tls_argument_is_not_set_to_true/red2/config.yaml)
 
-Green and red infrastructure folders have the same structure:
+In the case using Terraform, green and red infrastructure folders have the same structure:
 
 *   Resources that will be created;
 *   Default variables (`"variables.tf"`);
