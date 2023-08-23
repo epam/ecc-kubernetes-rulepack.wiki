@@ -22,7 +22,7 @@ The Index (comment) structure follows a pattern that represents different metada
 5. Customization: Indicates whether the rule have 'customization' (1) or not (0). (1 digit)
 6. Multiregional: Indicates whether the rule is multiregional (1) or not (0). (1 digit)
 
-Example of Index name structure:
+Example of Index structure:
 
 <img src="images/names.png" width=75% height=75%>
 
