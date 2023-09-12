@@ -124,6 +124,7 @@ Source | Index
 -- | --
 EPAM | 20
 CIS Kubernetes Benchmark v1.7.0 | 23
+CIS RedHat OpenShift Container Platform Benchmark v1.4.0 | 24
 
 <!--EndFragment-->
 </body>
